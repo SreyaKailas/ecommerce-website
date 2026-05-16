@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainable Clothing</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            
+            <div class="logo">Style Alchemist</div> 
+            <ul class="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Clothing</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="women.html">Women</a></li>
+                        <li><a href="men.html">Men</a></li>
+                    </ul>
+                </li>
+                <li><a href="accessories.html">Accessories</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="#style-quiz">Style Quiz 🧩</a></li>
+                <li id="user-profile" class="dropdown" style="font-weight: bold;"></li>
+
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section class="hero">
+            <h1>Welcome to Style Alchemist</h1>
+            <p>Your destination for eco-friendly fashion that makes a difference.</p>
+            <a href="women.html" class="btn">Shop Now</a>
+        </section>
+
+        <section class="categories">
+            <h2>Explore Our Collections</h2>
+            <div class="category-list">
+                <div class="category-item">
+                    <img src="womens-clothing.jpg" alt="Women's Clothing" class="category-image">
+                    <h3>Women's Clothing</h3>
+                    <p>Discover our stylish and sustainable women's collection, designed for comfort and elegance.</p>
+                    <a href="women.html" class="btn">Shop Women's</a>
+                </div>
+                <div class="category-item">
+                    <img src="mens-clothing.jpg" alt="Men's Clothing" class="category-image">
+                    <h3>Men's Clothing</h3>
+                    <p>Find the perfect blend of style and sustainability with our men's clothing line.</p>
+                    <a href="men.html" class="btn">Shop Men's</a>
+                </div>
+                <div class="category-item">
+                    <img src="accesories.jpg" alt="Accessories" class="category-image">
+                    <h3>Accessories</h3>
+                    <p>Complete your look with our range of eco-friendly accessories that make a statement.</p>
+                    <a href="accessories.html" class="btn">Shop Accessories</a>
+                </div>
+            </div>
+        </section>
+
+       <section class="featured-products">
+    <h2>Featured Products</h2>
+    <div class="carousel-container">
+        <div class="carousel-track">
+            <div class="product-item">
+                <img src="Tshirt.jpg" alt="Eco-Friendly T-Shirt" class="category-image">
+                <h3>Eco-Friendly T-Shirt</h3>
+                <p class="description">Made from 100% organic cotton, this t-shirt is soft, breathable, and perfect for everyday wear.</p>
+            </div>
+            <div class="product-item">
+                <img src="Jeans.jpg" alt="Sustainable Jeans" class="category-image">
+                <h3>Sustainable Jeans</h3>
+                <p class="description">Crafted from recycled materials, these jeans offer style and comfort while being kind to the planet.</p>
+            </div>
+            <div class="product-item">
+                <img src="Backpack.jpg" alt="Recycled Backpack" class="category-image">
+                <h3>Recycled Backpack</h3>
+                <p class="description">This stylish backpack is made from recycled materials, perfect for your daily adventures.</p>
+            </div>
+            <div class="product-item">
+                <img src="accessory-shoe.jpg" alt="Eco Shoes" class="category-image">
+                <h3>Eco Shoes</h3>
+                <p class="description">Comfortable, breathable shoes made with sustainable materials.</p>
+            </div>
+            <div class="product-item">
+                <img src="accessory-bag.jpg" alt="Eco Tote Bag" class="product-image">
+                <h3>Eco Tote Bag</h3>
+                <p class="description">Reusable and stylish tote made from recycled fabrics.</p>
+            </div>
+            <div class="product-item">
+                <img src="Tshirt.jpg" alt="Eco-Friendly T-Shirt" class="category-image">
+                <h3>Eco-Friendly T-Shirt</h3>
+                <p class="description">Made from 100% organic cotton, this t-shirt is soft, breathable, and perfect for everyday wear.</p>
+            </div>
+            <div class="product-item">
+                <img src="Jeans.jpg" alt="Sustainable Jeans" class="category-image">
+                <h3>Sustainable Jeans</h3>
+                <p class="description">Crafted from recycled materials, these jeans offer style and comfort while being kind to the planet.</p>
+            </div>
+            <div class="product-item">
+                <img src="Backpack.jpg" alt="Recycled Backpack" class="category-image">
+                <h3>Recycled Backpack</h3>
+                <p class="description">This stylish backpack is made from recycled materials, perfect for your daily adventures.</p>
+            </div>
+            <div class="product-item">
+                <img src="accessory-shoe.jpg" alt="Eco Shoes" class="category-image">
+                <h3>Eco Shoes</h3>
+                <p class="description">Comfortable, breathable shoes made with sustainable materials.</p>
+            </div>
+            <div class="product-item">
+                <img src="accessory-bag.jpg" alt="Eco Tote Bag" class="product-image">
+                <h3>Eco Tote Bag</h3>
+                <p class="description">Reusable and stylish tote made from recycled fabrics.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="style-quiz" id="style-quiz">
+    <h2>✨ Discover Your Sustainable Style</h2>
+    <p>Answer a few fun questions and get your personalized fashion vibe!</p>
+    
+    <form id="quiz-form">
+        <div class="quiz-question">
+            <h3>1. What’s your go-to weekend activity?</h3>
+            <label><input type="radio" name="q1" value="chic"> Brunch with friends 🥐</label><br>
+            <label><input type="radio" name="q1" value="casual"> A cozy movie night 🍿</label><br>
+            <label><input type="radio" name="q1" value="boho"> A walk in the park 🌿</label><br>
+        </div>
+
+        <div class="quiz-question">
+            <h3>2. Pick a color palette:</h3>
+            <label><input type="radio" name="q2" value="boho"> Earthy tones 🍁</label><br>
+            <label><input type="radio" name="q2" value="chic"> Monochrome 🎩</label><br>
+            <label><input type="radio" name="q2" value="casual"> Pastels 💜</label><br>
+        </div>
+
+        <div class="quiz-question">
+            <h3>3. What’s your dream accessory?</h3>
+            <label><input type="radio" name="q3" value="chic"> Sleek sunglasses 😎</label><br>
+            <label><input type="radio" name="q3" value="boho"> Handmade bracelets 🌈</label><br>
+            <label><input type="radio" name="q3" value="casual"> A canvas tote 👜</label><br>
+        </div>
+
+        <button type="submit" class="btn">Reveal My Style 🔮</button>
+        <div id="quiz-result" class="quiz-result" style="display:none;">
+            <h3>Your Sustainable Style Is...</h3>
+            <p id="style-result-text"></p>
+          </div>
+          
+    </form>
+    <script>
+        document.getElementById('quiz-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+        
+            const answers = [
+                document.querySelector('input[name="q1"]:checked')?.value,
+                document.querySelector('input[name="q2"]:checked')?.value,
+                document.querySelector('input[name="q3"]:checked')?.value
+            ];
+        
+            if (answers.includes(undefined)) {
+                alert("Please answer all questions!");
+                return;
+            }
+        
+            // Simple scoring
+            const score = { chic: 0, casual: 0, boho: 0 };
+            answers.forEach(answer => score[answer]++);
+        
+            const result = Object.keys(score).reduce((a, b) => score[a] > score[b] ? a : b);
+        
+            const resultText = {
+                chic: "✨ Chic & Sophisticated – You love clean lines and bold statements.",
+                casual: "🌸 Casual & Comfy – You thrive in soft fabrics and easy fits.",
+                boho: "🌿 Boho & Earthy – You’re all about flowy fits and natural vibes."
+            };
+        
+            document.getElementById('style-result-text').textContent = resultText[result];
+            document.getElementById('quiz-result').style.display = "block";
+        });
+        </script>
+        
+        
+</section>
+<section class="personalized-products" id="personalized-products">
+    <h2>🧿 Your Personalized Picks</h2>
+    <div id="personalized-container" class="product-container"></div>
+</section>
+
+        <section class="about">
+            <h2>About Us</h2>
+            <p>At Style Alchemist, we are committed to creating a positive impact on the planet through sustainable fashion. Our mission is to provide stylish, eco-friendly clothing and accessories that empower you to make a difference. Join us in our journey towards a more sustainable future.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Style Alchemist. All rights reserved.</p>
+    </footer>
+  
+  
+  
+  <script>
+        const user = localStorage.getItem("username");
+
+if (user) {
+    const profileElement = document.getElementById("user-profile");
+    profileElement.classList.add("dropdown");
+    profileElement.innerHTML = `
+        <a href="#">🧙 ${user}</a>
+        <ul class="dropdown-menu">
+            <li><a href="sign_in.html" id="logout-btn">Logout</a></li>
+        </ul>
+    `;
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+        localStorage.removeItem("username");
+        window.location.reload();
+    });
+}
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const username = localStorage.getItem("username");
+    const authDropdown = document.getElementById("authDropdown");
+
+    if (username) {
+      authDropdown.innerHTML = `
+        <a href="#">🧙 ${username}</a>
+        <ul class="dropdown-menu">
+            <li><a href="#" id="logoutBtn">Logout</a></li>
+        </ul>
+      `;
+    } else {
+      authDropdown.innerHTML = `<a href="signin/signin.html">Sign In</a>`;
+      authDropdown.classList.remove("dropdown"); // Remove dropdown styling if not signed in
+    }
+
+    document.addEventListener("click", (e) => {
+      if (e.target && e.target.id === "logoutBtn") {
+        localStorage.removeItem("username");
+        window.location.href = "index.html"; // reload or redirect
+      }
+    });
+  });
+
+</script>    
+
+<script>document.getElementById('quiz-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const answers = [
+        document.querySelector('input[name="q1"]:checked')?.value,
+        document.querySelector('input[name="q2"]:checked')?.value,
+        document.querySelector('input[name="q3"]:checked')?.value
+    ];
+
+    if (answers.includes(undefined)) {
+        alert("Please answer all questions!");
+        return;
+    }
+
+    // Simple scoring
+    const score = { chic: 0, casual: 0, boho: 0 };
+    answers.forEach(answer => score[answer]++);
+
+    const result = Object.keys(score).reduce((a, b) => score[a] > score[b] ? a : b);
+
+    const resultText = {
+        chic: "✨ Chic & Sophisticated – You love clean lines and bold statements.",
+        casual: "🌸 Casual & Comfy – You thrive in soft fabrics and easy fits.",
+        boho: "🌿 Boho & Earthy – You’re all about flowy fits and natural vibes."
+    };
+
+    document.getElementById('style-result-text').textContent = resultText[result];
+    document.getElementById('quiz-result').style.display = "block";
+
+    // Call the function to render personalized picks based on the result
+    renderPersonalizedPicks(result); // Pass the result (chic, casual, or boho)
+});
+
+function renderPersonalizedPicks(style) {
+    const container = document.getElementById("personalized-container");
+    
+    // Clear existing content (ensure this works)
+    container.innerHTML = ""; // This removes all previous content
+
+    // Define personalized picks based on style
+    const products = {
+        chic: {
+            women: {
+                img: "womens-clothing.jpg",
+                name: "Elegant Black Dress",
+                desc: "Perfect for brunches or night outs.",
+                link: "women.html"
+            },
+            men: {
+                img: "mens-clothing.jpg",
+                name: "Classic White Shirt",
+                desc: "For a refined, timeless look.",
+                link: "men.html"
+            }
+        },
+        casual: {
+            women: {
+                img: "womens-clothing.jpg",
+                name: "Cozy Sweater",
+                desc: "Soft and comfortable for casual days.",
+                link: "women.html"
+            },
+            men: {
+                img: "mens-clothing.jpg",
+                name: "Casual Joggers",
+                desc: "Perfect for a laid-back weekend.",
+                link: "men.html"
+            }
+        },
+        boho: {
+            women: {
+                img: "womens-clothing.jpg",
+                name: "Bohemian Dress",
+                desc: "Free-spirited and perfect for a relaxed day.",
+                link: "women.html"
+            },
+            men: {
+                img: "mens-clothing.jpg",
+                name: "Hippie Shirt",
+                desc: "Easygoing style for a laid-back vibe.",
+                link: "men.html"
+            }
+        }
+    };
+
+    const styleProducts = products[style]; // Get the products based on the selected style
+
+    // Generate the personalized picks content
+    for (let key in styleProducts) {
+        const product = styleProducts[key];
+        const productElement = document.createElement('div');
+        productElement.classList.add('product-item');
+        productElement.innerHTML = `
+            <img src="${product.img}" alt="${product.name}" class="category-image">
+            <h3>${product.name}</h3>
+            <p class="description">${product.desc}</p>
+            <a href="${product.link}" class="btn">Shop Now</a>
+        `;
+        container.appendChild(productElement);
+    }
+}
+</script>
+
+
+    <style>
+/* General Styling */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(150deg, #53725a 20%, #6ec494 50%, #628a63 80%);
+    color: #333;
+    text-align: center;
+}
+
+/* Navigation Bar */
+nav {
+    background: rgba(0, 0, 0, 0.7); /* Semi-transparent black */
+    padding: 15px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+/* Logo Styling */
+.logo {
+    font-size: 24px; /* Adjust font size as needed */
+    color: white; /* Logo color */
+    font-weight: bold; /* Make the logo bold */
+    position: absolute; /* Position it at the top left */
+    box-shadow: #4d916b;
+    left: 20px; /* Adjust left position */
+    top: 15px; /* Adjust top position */
+    z-index: 1001; /* Ensure it is above the navbar */
+}
+
+/* Adjust Navbar to accommodate the logo */
+.navbar {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    padding-left: 100px; /* Add padding to the left to make space for the logo */
+}
+
+.navbar li {
+    margin: 0 15px;
+    position: relative;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    padding: 10px;
+    transition: background 0.3s ease, color 0.3s ease; /* Smooth transition */
+}
+
+.navbar a:hover {
+    background: rgba(145, 221, 189, 0.3);
+    border-radius: 5px;
+    color: #000; /* Change text color on hover for better contrast */
+}
+.navbar .dropdown {
+    position: relative;
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background: rgba(0, 0, 0, 0.8);
+    top: 100%;
+    left: 0;
+    width: 140px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    opacity: 0; /* Start with opacity 0 */
+    transition: opacity 0.3s ease; /* Smooth transition for dropdown */
+    pointer-events: none; /* Prevent interaction when not visible */
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+    opacity: 1; /* Fade in */
+    pointer-events: auto; /* Allow interaction when visible */
+}
+
+.dropdown-menu li {
+    padding: 10px;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px;
+    color: white;
+    transition: background 0.3s ease; /* Smooth transition for dropdown links */
+}
+
+.dropdown-menu a:hover {
+    background: rgba(145, 221, 189, 0.3);
+}
+
+/* Main Content */
+main {
+    padding-top: 80px; /* Space for fixed navbar */
+    padding: 20px;
+}
+
+/* Hero Section */
+.hero {
+    margin-bottom: 40px;
+    padding: 50px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin: 0;
+    color: #fff;
+}
+
+.hero p {
+    font-size: 24px;
+    margin: 10px 0 20px;
+    color: #fff;
+}
+
+.btn {
+    display: inline-block;
+    background: #53725a;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.btn:hover {
+    background: #6ec494;
+}
+
+/* Categories Section */
+.categories {
+    margin: 40px 0;
+}
+
+.category-list {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.category-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 10px;
+    flex: 1 1 30%;
+    max-width: 300px;
+    transition: transform 0.3s ease;
+}
+.category-item img.category-image {
+    width: 100%; /* Make the image responsive to the width of the card */
+    height: 200px; /* Set a fixed height to create a square shape */
+    object-fit: cover; /* Ensure the image covers the area without distortion */
+    border-radius: 10px; /* Rounded corners */
+    margin-bottom: 15px; /* Space between image and text */
+}
+.category-item:hover {
+    transform: scale(1.05);
+}
+
+.category-item h3 {
+    color: #fff;
+}
+
+.category-item p {
+    color: #ddd;
+}
+
+/* Featured Products Section */
+.featured-products {
+    margin: 40px 0;
+}
+
+.product-list {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.product-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 10px;
+    flex: 1 1 30%;
+    max-width: 300px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.product-item:hover {
+    transform: scale(1.05);
+}
+
+.product-item img {
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+.product-item h3 {
+    margin: 10px 0;
+    color: #fff;
+}
+
+.product-item .price {
+    font-size: 20px;
+    color: #168e4c;
+}
+
+.product-item .description {
+    color: #ddd;
+}
+.featured-products {
+    padding: 40px;
+    background-color: rgba(255, 255, 255, 0.6);
+    margin: 40px 20px;
+    border-radius: 12px;
+}
+
+.featured-products h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+}
+
+.carousel-container {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 30px;
+    animation: scroll 15s linear infinite;
+    width: max-content;
+}
+
+.product-item {
+    background-color: rgb(33, 90, 72);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    min-width: 300px;
+    text-align: center;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.product-item:hover {
+    transform: scale(1.05);
+}
+
+.category-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* About Section */
+.about {
+    margin: 40px 0;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.about h2 {
+    color: #fff;
+}
+
+.about p {
+    color: #ddd;
+}
+
+/* Footer */
+footer {
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 10px 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+.style-quiz {
+    background-color: #a5dfc4;
+    padding: 2rem;
+    border-radius: 1rem;
+    margin: 2rem auto;
+    max-width: 700px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.style-quiz h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: #6a0dad;
+}
+
+.quiz-question {
+    margin: 1.5rem 0;
+    text-align: left;
+}
+
+.quiz-question h3 {
+    margin-bottom: 0.5rem;
+}
+
+.quiz-question label {
+    display: block;
+    margin: 0.3rem 0;
+    font-weight: 500;
+}
+
+.quiz-result .result-box {
+    margin-top: 2rem;
+    padding: 1rem;
+    background-color: #fff0f5;
+    border-left: 5px solid #6a0dad;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.personalized-products {
+    padding: 40px;
+    background-color: #caf8e0;
+    text-align: center;
+}
+
+.personalized-products .product-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.personalized-products .product-item {
+    width: 250px;
+    background: rgb(120, 189, 167);
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+        
+                
+ </style>         
+</body>
+</html>
