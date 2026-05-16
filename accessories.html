@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessories - Style Alchemist</title>
+    <link rel="stylesheet" href="accessories.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Style Alchemist</div>
+            <ul class="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Clothing</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="women.html">Women</a></li>
+                        <li><a href="men.html">Men</a></li>
+                    </ul>
+                </li>
+                <li><a href="accessories.html">Accessories</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li id="user-profile" class="dropdown" style="font-weight: bold;"></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Sustainable Accessories Collection</h1>
+            <p>Complete your look with eco-friendly accessories that make a difference.</p>
+        </section>
+
+        <section class="product-list">
+
+        </section>
+         <h2>Shop Accessories</h2>
+         <section class="product-section">
+            <div class="products"></div> <!-- 👈 INSERT HERE -->
+            
+        </section>
+
+        <section class="about">
+            <h2>Why Accessorize Sustainably?</h2>
+            <p>Accessories can make or break a look — and now, they can also save the planet! At Style Alchemist, our accessories are crafted with care for the Earth, helping you stay stylish while reducing your carbon footprint.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Style Alchemist. All rights reserved.</p>
+    </footer>
+
+    <script >
+    document.addEventListener("DOMContentLoaded", async function () {
+          const productsContainer = document.querySelector(".products");
+      
+          try {
+            const response = await fetch("/api/accessories");
+            const data = await response.json();
+      
+            data.forEach(product => {
+              const productCard = document.createElement("div");
+              productCard.className = "product-item";
+      
+              productCard.innerHTML = `
+                <img src="${product.image_url}" alt="${product.name}" class="product-image">
+                <h3>${product.name}</h3>
+                <p class="price">₹${product.price.toFixed(2)}</p>
+                <p class="description">${product.description}</p>
+                <button class="btn add-to-cart" 
+                  data-name="${product.name}" 
+                  data-price="${product.price}" 
+                  data-image="${product.image_url}">
+                  Add to Cart
+                </button>
+              `;
+      
+              productsContainer.appendChild(productCard);
+            });
+      
+            // After cards are rendered, set up the Add to Cart buttons
+            setupAddToCartButtons();
+          } catch (err) {
+            console.error("Failed to fetch men products:", err);
+            productsContainer.innerHTML = `<p style="color: white;">Error loading products. Please try again later.</p>`;
+          }
+      
+          // 👇 ADD-TO-CART FUNCTION THAT CALLS YOUR BACKEND
+          function setupAddToCartButtons() {
+            const addToCartButtons = document.querySelectorAll(".add-to-cart");
+      
+            addToCartButtons.forEach(button => {
+              button.addEventListener("click", async () => {
+                const product = {
+                  name: button.getAttribute("data-name"),
+                  price: parseFloat(button.getAttribute("data-price")),
+                  quantity: 1
+                };
+      
+                const username = localStorage.getItem("username");
+      
+                if (!username) {
+                  alert("Please log in to add items to your cart.");
+                  return;
+                }
+      
+                try {
+                  const response = await fetch("http://localhost:5000/add-to-cart", {
+                    method: "POST",
+                    headers: {
+                      "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                      username: username,
+                      product_name: product.name,
+                      price: product.price,
+                      quantity: product.quantity
+                    })
+                  });
+      
+                  const data = await response.json();
+      
+                  if (response.ok) {
+                    alert(`${product.name} added to cart!`);
+                  } else {
+                    alert(data.message || "Error adding item to cart.");
+                  }
+                } catch (error) {
+                  console.error("Cart Error:", error);
+                  alert("Something went wrong while adding to cart.");
+                }
+              });
+            });
+          }
+        });
+      
+        // 👤 USER PROFILE DROPDOWN LOGIC
+        const user = localStorage.getItem("username");
+      
+        if (user) {
+          const profileElement = document.getElementById("user-profile");
+          if (profileElement) {
+            profileElement.classList.add("dropdown");
+            profileElement.innerHTML = `
+              <a href="#">🧙 ${user}</a>
+              <ul class="dropdown-menu">
+                  <li><a href="sign_in.html" id="logout-btn">Logout</a></li>
+              </ul>
+            `;
+      
+            document.getElementById("logout-btn").addEventListener("click", () => {
+              localStorage.removeItem("username");
+              window.location.reload();
+            });
+          }
+        }
+      
+        window.addEventListener("DOMContentLoaded", () => {
+          const username = localStorage.getItem("username");
+          const authDropdown = document.getElementById("authDropdown");
+      
+          if (authDropdown) {
+            if (username) {
+              authDropdown.innerHTML = `
+                <a href="#">🧙 ${username}</a>
+                <ul class="dropdown-menu">
+                    <li><a href="#" id="logoutBtn">Logout</a></li>
+                </ul>
+              `;
+            } else {
+              authDropdown.innerHTML = `<a href="sign_in.html">Sign In</a>`;
+              authDropdown.classList.remove("dropdown");
+            }
+          }
+      
+          document.addEventListener("click", (e) => {
+            if (e.target && e.target.id === "logoutBtn") {
+              localStorage.removeItem("username");
+              window.location.href = "index.html";
+            }
+          });
+        });
+
+</script>
+<style>
+    /* General Styling */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(150deg, #53725a 20%, #6ec494 50%, #628a63 80%);
+    color: #333;
+    text-align: center;
+}
+
+/* Navigation Bar */
+nav {
+    background: rgba(0, 0, 0, 0.7); /* Semi-transparent black */
+    padding: 15px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+/* Logo Styling */
+.logo {
+    font-size: 24px; /* Adjust font size as needed */
+    color: white; /* Logo color */
+    font-weight: bold; /* Make the logo bold */
+    position: absolute; /* Position it at the top left */
+    box-shadow: #4d916b;
+    left: 20px; /* Adjust left position */
+    top: 15px; /* Adjust top position */
+    z-index: 1001; /* Ensure it is above the navbar */
+}
+
+/* Adjust Navbar to accommodate the logo */
+.navbar {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    padding-left: 100px; /* Add padding to the left to make space for the logo */
+}
+
+.navbar li {
+    margin: 0 15px;
+    position: relative;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    padding: 10px;
+    transition: background 0.3s ease, color 0.3s ease; /* Smooth transition */
+}
+
+.navbar a:hover {
+    background: rgba(145, 221, 189, 0.3);
+    border-radius: 5px;
+    color: #000; /* Change text color on hover for better contrast */
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background: rgba(0, 0, 0, 0.8);
+    top: 100%;
+    left: 0;
+    width: 140px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    opacity: 0; /* Start with opacity 0 */
+    transition: opacity 0.3s ease; /* Smooth transition for dropdown */
+    pointer-events: none; /* Prevent interaction when not visible */
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+    opacity: 1; /* Fade in */
+    pointer-events: auto; /* Allow interaction when visible */
+}
+
+.dropdown-menu li {
+    padding: 10px;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px;
+    color: white;
+    transition: background 0.3s ease; /* Smooth transition for dropdown links */
+}
+
+.dropdown-menu a:hover {
+    background: rgba(145, 221, 189, 0.3);
+}
+/* Main Content */
+main {
+    padding-top: 80px; /* Space for fixed navbar */
+    padding: 20px;
+}
+
+/* Hero Section */
+.hero {
+    margin-bottom: 40px;
+    padding: 50px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin: 0;
+    color: #fff;
+}
+
+.hero p {
+    font-size: 24px;
+    margin: 10px 0 20px;
+    color: #fff;
+}
+
+.btn {
+    display: inline-block;
+    background: #53725a;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.btn:hover {
+    background: #6ec494;
+}
+
+/* Product List */
+.product-list {
+    margin: 40px 0;
+}
+
+.products {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.product-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 10px;
+    flex: 1 1 30%;
+    max-width: 300px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Added shadow for depth */
+}
+
+.product-item:hover {
+    transform: scale(1.05);
+}
+
+.product-item img {
+    width: 60%; /* Make the image take full width */
+    height: auto; /* Maintain aspect ratio */
+    border-radius: 10px; /* Rounded corners */
+    object-fit: cover; /* Crop the image to fit the container */
+    aspect-ratio: 1 / 1; /* Ensure the image is square */
+}
+
+.product-item h3 {
+    margin: 10px 0;
+    color: #fff;
+    font-size: 1.5em; /* Increased font size for better visibility */
+}
+
+.product-item .price {
+    font-size: 20px;
+    color: #c5ebd6;
+    font-weight: bold; /* Make the price stand out */
+}
+
+.product-item .description {
+    color: #ddd;
+    font-size: 0.9em; /* Slightly smaller font for description */
+    margin-top: 5px; /* Add some space above the description */
+}
+
+/* Optional: Add a hover effect for the price */
+.product-item .price:hover {
+    text-decoration: underline; /* Underline on hover */
+}
+
+/* About Section */
+.about {
+    margin: 40px 0;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.about h2 {
+    color: #fff;
+}
+
+.about p {
+    color: #ddd;
+}
+
+/* Footer */
+footer {
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 10px 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+</style>
+
+<script>
+    async function addToCart(productName, price) {
+      const username = localStorage.getItem("username");
+  
+      if (!username) {
+        alert("Please log in to add items to your cart.");
+        return;
+      }
+  
+      const quantity = 1;
+  
+      try {
+        const response = await fetch("http://localhost:5000/add-to-cart", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            username: username,
+            product_name: productName,
+            price: price,
+            quantity: quantity
+          })
+        });
+  
+        const data = await response.json();
+  
+        if (response.ok) {
+          alert("Item added to cart!");
+        } else {
+          alert(data.message || "Error adding item to cart.");
+        }
+      } catch (error) {
+        console.error("Cart Error:", error);
+        alert("Something went wrong.");
+      }
+    }
+  </script>
+      
+
+</body>
+</html>
